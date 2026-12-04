@@ -22,7 +22,7 @@ An AI inbox sorter that runs on your own laptop, never hides mail on a guess, an
 
 </div>
 
---
+---
 
 ## The story in 30 seconds
 
