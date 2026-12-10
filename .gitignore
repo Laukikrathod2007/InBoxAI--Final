@@ -51,3 +51,8 @@ hf-space/
 eval/data/real_export_fresh.csv
 eval/data/real_labels_fresh.csv
 eval/data/real_export_fresh_labeled.csv
+
+# Personal / generated, not for the public repo
+docs/medium_paste.html
+docs/ROADMAP_TO_10.md
+/Testing My AI Email Agent.png
