@@ -66,8 +66,10 @@ def quick_rule_filter(sender: str, subject: str, text: str, attachments: list, t
     # 2. Automated Notifications
     # Only routine status mail from automated senders. Ticket, review, security
     # and payment mail is never matched here; the LLM decides those.
+    # "weekly digest" was removed: on held-out real mail it hid a LeetCode
+    # digest the user reads. Digests now go to the model.
     if ("no-reply" in sender_lower or "noreply" in sender_lower or "donotreply" in sender_lower) and \
-       any(word in subject_lower for word in ["daily update", "status report", "weekly digest"]):
+       any(word in subject_lower for word in ["daily update", "status report"]):
         return {
             "bucket": "AUTOMATED_NOTIFICATIONS",
             "is_noise": True,

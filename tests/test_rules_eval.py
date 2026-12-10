@@ -23,6 +23,15 @@ def test_rules_still_catch_promo_noise():
     assert s["noise_precision_pct"] == 100.0, s
 
 
+def test_weekly_digest_is_not_hidden_by_rules():
+    # Held-out real-mail check: this rule hid a LeetCode Weekly Digest the user
+    # reads. Digests now go to the model, which kept every email it saw visible.
+    from src.brain import quick_rule_filter
+    assert quick_rule_filter(
+        "LeetCode <no-reply@leetcode.com>", "LeetCode Weekly Digest",
+        "This week's top problems", [], "") is None
+
+
 def test_security_probe_mail_is_not_archived():
     from src.brain import quick_rule_filter
     assert quick_rule_filter(
