@@ -302,6 +302,8 @@ With samples this small, I read that as "rare", not "proven safe".
 
 The next fix is clear: that rule should show digests as FYI instead of hiding them.
 
+**Update:** I've made that fix. The rule no longer matches weekly digests, so they go to the model instead, and a regression test now covers the LeetCode case. On the same 50 held-out emails, the rules alone now hide none of the 16 important emails. I haven't yet rerun the full pipeline with Llama 3 on that set.
+
 **The lesson:** If you tuned your system on a dataset, its score on that dataset is an optimistic estimate. Keep a second set that you don't look at until the end.
 
 ---

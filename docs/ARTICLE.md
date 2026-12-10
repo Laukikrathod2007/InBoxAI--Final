@@ -159,6 +159,8 @@ I had forgotten that rule existed. It treats no-reply emails with "weekly digest
 
 Across all 100 emails, the current version wrongly hid **1 of 49** important emails (2.0%) and **none** of the 21 needs-action emails. With samples this small, I read that as "rare", not "proven safe". The next fix is clear: that rule should show digests as FYI instead of hiding them.
 
+**Update:** I've made that fix. The rule no longer matches weekly digests, so they go to the model instead, and a regression test now covers the LeetCode case. On the same 50 held-out emails, the rules alone now hide none of the 16 important emails. I haven't yet rerun the full pipeline with Llama 3 on that set.
+
 **Lesson:** if you tuned on a dataset, its score is an optimistic estimate. Keep a second set you never look at until the end.
 
 ---
