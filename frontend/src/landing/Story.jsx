@@ -330,13 +330,13 @@ export function Privacy() {
 }
 
 /* ---------- Results: line-by-line reveal + count-up ---------- */
-const LINES = ['The first version hid', 'more than half of my', 'important email.', 'Now it hides none.'];
+const LINES = ['The first version hid', 'more than half of my', 'important email.', 'Now it hides 1 in 49.'];
 
 export function Results() {
   const ref = useRef(null);
   const inView = useInView(ref, { threshold: 0.3 });
   const before = useCountUp(0, 57.6, inView);
-  const after = useCountUp(57.6, 0, inView, 1800);
+  const after = useCountUp(57.6, 2.0, inView, 1800);
 
   return (
     <section id="results" ref={ref} className="mx-auto max-w-6xl px-6 py-24">
@@ -355,18 +355,18 @@ export function Results() {
           <p className="mt-3 text-5xl font-extrabold tabular-nums tracking-tight text-rose-600">{before.toFixed(1)}%</p>
         </div>
         <div className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-6">
-          <p className="text-sm font-semibold text-emerald-700">Important mail wrongly hidden · now</p>
+          <p className="text-sm font-semibold text-emerald-700">Important mail wrongly hidden · now (100 emails)</p>
           <p className="mt-3 text-5xl font-extrabold tabular-nums tracking-tight text-emerald-600">{after.toFixed(1)}%</p>
         </div>
         <div className="rounded-3xl border border-slate-200 bg-white p-6">
           <p className="text-sm font-semibold text-slate-700">The honest trade-off</p>
           <p className="mt-3 text-sm leading-6 text-slate-600">
-            Noise hidden fell from 47.1% to 17.6%. A few extra newsletters stay visible, so no real email is lost. Raising that number is the next job.
+            Noise hidden fell from 47.1% to 17.6%, so more newsletters stay visible. On 50 new emails it never saw, it wrongly hid one (a weekly digest). No needs-action email was hidden in either set.
           </p>
         </div>
       </div>
       <p className="mt-4 text-xs text-slate-500">
-        50 real emails, labelled by hand, one labeller. Reproduce with <code className="rounded bg-slate-100 px-1.5 py-0.5">python -m eval.real pipeline</code>.
+        100 real emails labelled by hand: 50 used to fix it, 50 held out. One labeller. Reproduce with <code className="rounded bg-slate-100 px-1.5 py-0.5">python -m eval.real pipeline</code> and <code className="rounded bg-slate-100 px-1.5 py-0.5">pipeline-fresh</code>.
       </p>
     </section>
   );

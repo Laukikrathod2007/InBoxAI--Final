@@ -124,7 +124,7 @@ Measured on my own laptop CPU: rule-filtered mail finishes in milliseconds. Mail
 
 ### Known limits
 - Tested on one person's mail (mine). No multi-user results yet.
-- Prompt-injection behavior is not tested.
+- Prompt-injection tests cover the rules and the decision engine (`tests/test_compose_and_injection.py`). A model that is fooled and also confident can still label mail as a promotion.
 - Login is a local token for one user on one PC. It is not a multi-user login.
 - The Docker image was built and run locally, not in a hosted environment.
 
@@ -211,7 +211,7 @@ Further reading: [ARCHITECTURE.md](ARCHITECTURE.md) · [DECISIONS.md](DECISIONS.
 
 - Weeks of real use, then measure the sender-memory feature (it learns noise senders after 2 mutes).
 - Evaluate on more than one person's mail.
-- Prompt-injection tests.
+- Require a second signal before archiving, to close the confident-but-fooled prompt-injection gap.
 - Google Calendar integration and multi-account support.
 
 ---

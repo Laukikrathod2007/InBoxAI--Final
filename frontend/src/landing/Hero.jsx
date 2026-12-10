@@ -34,7 +34,7 @@ const FLOATERS = [
   { label: 'Invoice #1004', sub: 'Needs you', cls: 'left-[4%] top-[24%] bg-emerald-50 text-emerald-800 ring-emerald-100', depth: 28, rot: -6 },
   { label: '30% off today', sub: 'Hidden', cls: 'right-[5%] top-[20%] bg-white text-slate-600 ring-slate-200', depth: 40, rot: 5 },
   { label: 'New sign-in', sub: 'Review · 55%', cls: 'left-[7%] top-[50%] bg-amber-50 text-amber-800 ring-amber-100', depth: 52, rot: 4 },
-  { label: 'Weekly digest', sub: 'Hidden', cls: 'right-[7%] top-[46%] bg-white text-slate-600 ring-slate-200', depth: 22, rot: -4 },
+  { label: 'Weekly digest', sub: 'FYI', cls: 'right-[7%] top-[46%] bg-white text-slate-600 ring-slate-200', depth: 22, rot: -4 },
 ];
 
 export default function Hero() {
@@ -59,7 +59,7 @@ export default function Hero() {
       <div className="relative mx-auto max-w-6xl px-6 pb-10 pt-16 text-center sm:pt-20">
         <a href="#results" className="group mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/85 py-1 pl-1 pr-3 text-xs font-medium text-slate-600 shadow-sm backdrop-blur hover:border-slate-300">
           <span className="rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-white">Measured</span>
-          0% important mail hidden on 50 real emails
+          57.6% → 2.0% important mail hidden, 100 real emails
           <ArrowRight size={12} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
         </a>
 

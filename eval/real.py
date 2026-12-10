@@ -4,6 +4,8 @@
   python -m eval.real score           # decisions the app stored at the time (old system)
   python -m eval.real rules           # current keyword rules on the same emails
   python -m eval.real pipeline        # current rules + local LLM + decision engine (Ollama only)
+  python -m eval.real score-fresh     # current rules on the held-out set (real_labels_fresh.csv)
+  python -m eval.real pipeline-fresh  # full pipeline on the held-out set (Ollama only)
 
 Only totals are printed, never email content. The DB is opened read-only.
 """
@@ -43,8 +45,8 @@ def export(n=50, fresh=False):
     print(f"wrote {len(rows)} rows to {name}; fill the label column, save as {target}")
 
 
-def score_fresh():
-    """Score the CURRENT rules on emails that were never used to tune them."""
+def _on_fresh(fn):
+    """Run fn against real_labels_fresh.csv: emails never used to tune the system."""
     global _labels
     orig = _labels
 
@@ -54,9 +56,14 @@ def score_fresh():
                 if (r.get("label") or "").strip().lower() in ("noise", "needs_action", "fyi")}
     _labels = fresh_labels
     try:
-        rules()
+        fn()
     finally:
         _labels = orig
+
+
+def score_fresh():
+    """Score the CURRENT rules on the held-out set."""
+    _on_fresh(rules)
 
 
 def _report(name, rows, preds):
@@ -116,4 +123,5 @@ def pipeline():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "export"
     {"export": export, "export-fresh": lambda: export(fresh=True), "score": stored,
-     "rules": rules, "pipeline": pipeline, "score-fresh": score_fresh}[cmd]()
+     "rules": rules, "pipeline": pipeline, "score-fresh": score_fresh,
+     "pipeline-fresh": lambda: _on_fresh(pipeline)}[cmd]()
