@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, BackgroundTasks
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -8,10 +9,21 @@ from pathlib import Path
 from .worker import Worker
 from .api_routes import router as api_router
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # `worker` is defined further down; it is looked up when the app starts.
+    logger.info("Starting autonomous worker loop...")
+    worker.start_auto()
+    yield
+    logger.info("Stopping autonomous worker loop...")
+    worker.stop_auto()
+
+
 # API docs list every endpoint; only expose them when INBOXIQ_DEBUG=1.
 _DEBUG = os.getenv("INBOXIQ_DEBUG") == "1"
 app = FastAPI(
     title="InBoxIQ API", version="1.0",
+    lifespan=lifespan,
     docs_url="/docs" if _DEBUG else None,
     redoc_url="/redoc" if _DEBUG else None,
     openapi_url="/openapi.json" if _DEBUG else None,
@@ -75,18 +87,8 @@ frontend_path = os.path.join(os.getcwd(), "frontend", "dist")
 
 logger = logging.getLogger("InBoxIQ.API")
 
-# Initialize worker but don't run the loop here
+# Initialize worker but don't run the loop here; lifespan() starts it.
 worker = Worker()
-
-@app.on_event("startup")
-async def startup_event():
-    logger.info("Starting autonomous worker loop...")
-    worker.start_auto()
-
-@app.on_event("shutdown")
-async def shutdown_event():
-    logger.info("Stopping autonomous worker loop...")
-    worker.stop_auto()
 
 @app.get("/")
 async def root():
