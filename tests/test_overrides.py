@@ -24,7 +24,7 @@ def test_override_marks_done_and_records_feedback():
     r = client.post("/api/overrides", json={"email_id": "t1", "is_done": True}, headers=H)
     assert r.status_code == 200
     db = SessionLocal()
-    assert db.query(EmailRecord).get("t1").status == "archived"
+    assert db.get(EmailRecord, "t1").status == "archived"
     assert db.query(UserFeedback).filter_by(email_id="t1", field="is_done").count() == 1
     db.close()
 

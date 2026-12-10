@@ -42,7 +42,7 @@ def test_undo_executed_archive():
     assert r.status_code == 200 and r.json()["status"] == "undone"
     gm.modify_message_labels.assert_called_once_with("u1", add_label_ids=["INBOX", "UNREAD"])
     db = SessionLocal()
-    assert db.query(EmailRecord).get("u1").status == "REVIEW"
+    assert db.get(EmailRecord, "u1").status == "REVIEW"
     db.close()
 
 
