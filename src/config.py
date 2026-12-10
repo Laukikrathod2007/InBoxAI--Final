@@ -1,7 +1,7 @@
 import os
 import sys
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import Field, validator
+from pydantic import Field, field_validator
 
 class Settings(BaseSettings):
     # Gmail API
@@ -38,7 +38,8 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    @validator("GEMINI_API_KEY")
+    @field_validator("GEMINI_API_KEY")
+    @classmethod
     def validate_api_key(cls, v):
         if not v or v == "your_gemini_api_key_here":
             print("\nWARNING: GEMINI_API_KEY is missing or invalid.")
